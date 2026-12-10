@@ -240,12 +240,16 @@ def panorama():
         houses.append((y, x))
     houses.sort()
     walls = ["#efe2c6", "#e6d3b0", "#f4ead6", "#dcc7a2"]
+    # one group for shared styles keeps the page small enough for Google Sites
+    o.append('<style>.hr{fill:#9b5f3e;stroke:none}.hw{fill:#6d5a45;stroke:none}</style><g stroke="#a08866" stroke-width=".4">')
     for y, x in houses:
-        w = random.uniform(12, 22); h = random.uniform(8, 13)
+        w = round(random.uniform(12, 22)); h = round(random.uniform(8, 13))
         c = random.choice(walls)
-        o.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" fill="{c}" stroke="#a08866" stroke-width=".4"/>'
-                 f'<path d="M{x-1:.1f} {y:.1f} L{x+w/2:.1f} {y-5:.1f} L{x+w+1:.1f} {y:.1f} Z" fill="#9b5f3e"/>'
-                 f'<rect x="{x+w/2-1.5:.1f}" y="{y+3:.1f}" width="3" height="3.5" fill="#6d5a45"/>')
+        x = round(x); y = round(y)
+        o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{c}"/>'
+                 f'<path class="hr" d="M{x-1} {y}l{w/2+1:g} -5l{w/2+1:g} 5z"/>'
+                 f'<path class="hw" d="M{x+w/2-1.5:g} {y+3}h3v3.5h-3z"/>')
+    o.append('</g>')
     # domes and minarets
     o.append('<g><rect x="278" y="214" width="46" height="34" fill="#d7c09a" stroke="#8a7458"/>'
              '<path d="M274 216 A27 22 0 0 1 328 216 Z" fill="#b39771" stroke="#8a7458"/></g>')       # Rotunda
@@ -261,9 +265,8 @@ def panorama():
         c = random.choice(["#efe4cc", "#e8d6b4", "#f5ecd9"])
         o.append(f'<rect x="{x}" y="{302-h}" width="{w}" height="{h}" fill="{c}" stroke="#8a7458" stroke-width=".6"/>')
         o.append(f'<rect x="{x-1}" y="{300-h}" width="{w+2}" height="3" fill="#9a8466"/>')
-        for wy in range(302 - h + 7, 296, 10):
-            for wx in range(x + 5, x + w - 5, 9):
-                o.append(f'<rect x="{wx}" y="{wy}" width="4" height="6" fill="#5d4d3d"/>')
+        win = "".join(f"M{wx} {wy}h4v6h-4z" for wy in range(302 - h + 7, 296, 10) for wx in range(x + 5, x + w - 5, 9))
+        o.append(f'<path d="{win}" fill="#5d4d3d"/>')
         x += w + 2
     # quay, tram wire, tram
     o.append('<rect x="0" y="302" width="800" height="18" fill="#d6c4a0"/><line x1="0" y1="286" x2="800" y2="286" stroke="#4a3d31" stroke-width=".8"/>')
@@ -579,7 +582,7 @@ def build():
 body{{margin:0;font-family:Georgia,'Times New Roman',serif;background:#f4efe3;color:#22303f;line-height:1.55}}
 .slide{{display:none;min-height:100vh;padding:28px 22px 40px;max-width:980px;margin:0 auto;animation:fade .45s ease}}
 .slide.active{{display:block}}
-@keyframes fade{{from{{opacity:0;transform:translateY(8px)}}to{{opacity:1;transform:none}}}}
+@keyframes fade{{from{{transform:translateY(8px)}}to{{transform:none}}}}
 h1,h2,h3{{font-weight:normal;margin:0}}
 .kicker{{text-transform:uppercase;letter-spacing:.18em;font-size:.78rem;color:#b08d57;margin:0 0 4px;font-family:Arial,sans-serif}}
 /* Outside */
