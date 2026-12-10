@@ -240,16 +240,21 @@ def panorama():
         houses.append((y, x))
     houses.sort()
     walls = ["#efe2c6", "#e6d3b0", "#f4ead6", "#dcc7a2"]
-    # one group for shared styles keeps the page small enough for Google Sites
-    o.append('<style>.hr{fill:#9b5f3e;stroke:none}.hw{fill:#6d5a45;stroke:none}</style><g stroke="#a08866" stroke-width=".4">')
+    # The houses are drawn in the browser from this short list of numbers,
+    # which keeps the embed code small enough to copy and paste easily.
+    data = []
     for y, x in houses:
         w = round(random.uniform(12, 22)); h = round(random.uniform(8, 13))
-        c = random.choice(walls)
-        x = round(x); y = round(y)
-        o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{c}"/>'
-                 f'<path class="hr" d="M{x-1} {y}l{w/2+1:g} -5l{w/2+1:g} 5z"/>'
-                 f'<path class="hw" d="M{x+w/2-1.5:g} {y+3}h3v3.5h-3z"/>')
-    o.append('</g>')
+        c = walls.index(random.choice(walls))
+        data += [round(x), round(y), w, h, c]
+    o.append('<g id="houses" stroke="#a08866" stroke-width=".4"></g>')
+    # (the script has to sit outside the <svg>, so it is added after </svg> below)
+    houses_js = ('<script>(function(){var d=[' + ",".join(map(str, data)) + '],C=' + str(walls).replace("'", '"') + ',s="";'
+             'for(var i=0;i<d.length;i+=5){var x=d[i],y=d[i+1],w=d[i+2],h=d[i+3];'
+             's+=\'<rect x="\'+x+\'" y="\'+y+\'" width="\'+w+\'" height="\'+h+\'" fill="\'+C[d[i+4]]+\'"/>\''
+             '+\'<path d="M\'+(x-1)+\' \'+y+\'l\'+(w/2+1)+\' -5l\'+(w/2+1)+\' 5z" fill="#9b5f3e" stroke="none"/>\''
+             '+\'<path d="M\'+(x+w/2-1.5)+\' \'+(y+3)+\'h3v3.5h-3z" fill="#6d5a45" stroke="none"/>\';}'
+             'document.getElementById("houses").innerHTML=s;})();</script>')
     # domes and minarets
     o.append('<g><rect x="278" y="214" width="46" height="34" fill="#d7c09a" stroke="#8a7458"/>'
              '<path d="M274 216 A27 22 0 0 1 328 216 Z" fill="#b39771" stroke="#8a7458"/></g>')       # Rotunda
@@ -313,7 +318,7 @@ def panorama():
              '<text x="33" y="74" font-size="8" text-anchor="middle" fill="#5c4632" font-family="Georgia">SALONIKA</text></g>'
              f'<text x="28" y="{H-26}" font-size="22" fill="#fbf5e6" font-family="Georgia" font-style="italic" stroke="#4a3d31" stroke-width=".6">Salonika</text>')
     o.append(f'<rect width="{W}" height="{H}" filter="url(#paper)" fill="#fff" opacity=".35" style="mix-blend-mode:multiply"/>')
-    o.append('</svg>')
+    o.append("</svg>" + houses_js)
     return "".join(o)
 
 def street():
