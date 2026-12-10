@@ -7,7 +7,7 @@ Edit CURATOR_NAME and CURATOR_PARAGRAPH below before you build.
 """
 from html import escape
 
-CURATOR_NAME = "[Your Name]"
+CURATOR_NAME = "Austin Abenhaim"
 AI_USED = "Claude (made by Anthropic)"
 CURATOR_PARAGRAPH = (
     "[Write this in your own words.] Describe the prompt you gave the AI "
