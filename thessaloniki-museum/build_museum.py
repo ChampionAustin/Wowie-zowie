@@ -12,10 +12,18 @@ AI_USED = "Claude (made by Anthropic)"
 # The drawn postcard of Salonika on the outside page. Set to True to show it again.
 SHOW_OUTSIDE_DRAWING = False
 CURATOR_PARAGRAPH = (
-    "[Write this in your own words.] Describe the prompt you gave the AI "
-    "(for example: you gave it your finished research packet and the rubric and asked it "
-    "to build a virtual museum using your exact words), anything you had to ask it to "
-    "change, and any issues or challenges you had (for example, getting it to work inside Google Sites)."
+    "To build this museum, I gave Claude my finished research packet and the rubric, and I asked it "
+    "to turn my research into a virtual museum using my exact words. I wanted it to have an Outside, "
+    "a Lobby with doors, a room for every section, and pictures that actually connect to Thessaloniki. "
+    "After that I had to ask it to change a few things. I asked it to fix the code, add my name as the "
+    "curator, take out a drawing of Salonika that it made, and check my museum against the rubric. "
+    "The hardest part was getting it to work. When I first copied the code into a PDF, the lines got cut "
+    "in half and the whole thing broke, so Claude had to put the code back together. Then when I put it "
+    "into Google Sites, it only showed a beige screen or plain text, and the Enter button did nothing, "
+    "because I was copying the words on the page instead of the actual code. Claude and GitHub are also "
+    "blocked on my school Chromebook, so I had to get the code from my phone to my Chromebook another way. "
+    "In the end I learned that AI can build a lot really fast, but I still had to check everything, "
+    "fix problems, and make sure my own research was what showed up in the museum."
 )
 
 # ---------------------------------------------------------------------------
@@ -64,7 +72,7 @@ ROOMS = [
         "reflect": None,
     },
     {
-        "id": "room3", "num": "Room 3", "title": "Pirsumei Nisa",
+        "id": "room3", "num": "Room 3", "title": "Pirsumei HaMitzvah",
         "tag": "How visible was Jewish life in daily public life — not just behind closed doors?",
         "art": "port",
         "items": [
@@ -93,12 +101,19 @@ ROOMS = [
         "reflect": None,
     },
     {
-        "id": "room5", "num": "Room 5", "title": "After the War",
+        "id": "room5", "num": "Room 5", "title": "Honoring Their Memory",
         "tag": "How does the community today honor those who died and those who survived the Shoah?",
         "art": "museum",
         "items": [
             ("Honoring Their Memory",
              "Today, Thessaloniki is honoring the victims and survivors by constructing Greece's Holocaust museum, supported by a $1 million donation from Pfizer CEO Albert Bourla. He donated because his parents were survivors of the Holocaust and they were from Thessaloniki.",
+             "https://www.genesisprize.org/press-center/2024-10-29-genesis-prize-founder-stan-polovets-to-attend-ceremony-with-presidents-of-germany-and-greece"),
+            ("When, Where, and Why It Matters",
+             "The foundation stone of the Holocaust Museum of Greece was laid in Thessaloniki in October 2024, "
+             "at a ceremony attended by the presidents of Germany and Greece. The museum is being built near the "
+             "city's old railway station, the place where the Jews of Thessaloniki were put on trains to the Nazi "
+             "camps in 1943. It is important because almost the entire Jewish community of Thessaloniki was murdered, "
+             "and the museum makes sure people remember who they were and teaches future generations what happened.",
              "https://www.genesisprize.org/press-center/2024-10-29-genesis-prize-founder-stan-polovets-to-attend-ceremony-with-presidents-of-germany-and-greece"),
         ],
         "reflect": None,
