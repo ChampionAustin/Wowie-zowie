@@ -252,8 +252,8 @@ h1,h2,h3{font-weight:normal;margin:0}
     <h3>Shabbat Shalom!</h3>
     <svg viewBox="0 0 520 270" role="img" aria-label="Illustration: a family in traditional Shabbat clothes singing and dancing around a Shabbat table with candles and challah"><defs><linearGradient id="sn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151a36"/><stop offset="1" stop-color="#3a2f55"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#ffe7a3" stop-opacity=".7"/><stop offset="1" stop-color="#ffe7a3" stop-opacity="0"/></radialGradient></defs><rect width="520" height="270" fill="url(#sn)"/><rect x="205" y="18" width="110" height="80" rx="6" fill="#0e1330" stroke="#8a7458" stroke-width="3"/><line x1="260" y1="18" x2="260" y2="98" stroke="#8a7458" stroke-width="3"/><circle cx="232" cy="40" r="2" fill="#fff"/><circle cx="290" cy="34" r="2" fill="#fff"/><circle cx="278" cy="70" r="1.6" fill="#fff"/><circle cx="230" cy="160" r="70" fill="url(#glow)"/><rect y="250" width="520" height="20" fill="#5c3f2a"/><g><path d="M150 250 L154 160 Q170 150 186 160 L190 250 Z" fill="#2e4f7a"/><path d="M184 172 L204 160" stroke="#2e4f7a" stroke-width="8" stroke-linecap="round"/><circle cx="206" cy="158" r="5" fill="#e8c39e"/><path d="M156 172 L176 168" stroke="#2e4f7a" stroke-width="8" stroke-linecap="round"/><circle cx="170" cy="137" r="14" fill="#e8c39e"/><path d="M153 140 Q152 116 170 116 Q188 116 187 140 Q180 128 170 127 Q160 128 153 140 Z" fill="#7a2d4f"/><circle cx="166" cy="138" r="1.5" fill="#2b2520"/><circle cx="174" cy="138" r="1.5" fill="#2b2520"/><path d="M166 144 q4 3 8 0" fill="none" stroke="#8a4b3a" stroke-width="1.4"/></g><path d="M185 200 L345 200 L345 236 L185 236 Z" fill="#fbf5e6"/><rect x="195" y="236" width="8" height="16" fill="#5c3f2a"/><rect x="327" y="236" width="8" height="16" fill="#5c3f2a"/><rect x="218" y="168" width="7" height="32" fill="#f4ecd9"/><rect x="238" y="168" width="7" height="32" fill="#f4ecd9"/><path class="flame" d="M221.5 154 C227 162 226 168 221.5 169 C217 168 216 162 221.5 154 Z" fill="#f2c14e"/><path class="flame" d="M241.5 154 C247 162 246 168 241.5 169 C237 168 236 162 241.5 154 Z" fill="#f2c14e"/><ellipse cx="285" cy="192" rx="26" ry="9" fill="#c98b2b"/><path d="M262 190 q8 -8 16 0 q8 -8 16 0 q8 -8 14 0" fill="none" stroke="#9a6420" stroke-width="2"/><path d="M318 172 h16 q0 14 -8 16 v6 h6 v4 h-16 v-4 h6 v-6 q-8 -2 -8 -16 Z" fill="#d4af37"/><g class="dancer"><path d="M51 250 L55 150 Q75 138 95 150 L99 250 Z" fill="#15151a"/><path d="M69 150 L75 175 L81 150 Z" fill="#f4ecd9"/><path d="M55 158 L35 120" stroke="#15151a" stroke-width="10" stroke-linecap="round"/><path d="M95 158 L115 120" stroke="#15151a" stroke-width="10" stroke-linecap="round"/><circle cx="34" cy="117" r="6" fill="#e8c39e"/><circle cx="116" cy="117" r="6" fill="#e8c39e"/><circle cx="75" cy="122" r="15" fill="#e8c39e"/><path d="M61 124 Q62 150 75 154 Q88 150 89 124 Q75 134 61 124 Z" fill="#5a3b24"/><path d="M60 118 q-5 8 0 14 q-5 6 0 12" fill="none" stroke="#5a3b24" stroke-width="2.5"/><path d="M90 118 q5 8 0 14 q5 6 0 12" fill="none" stroke="#5a3b24" stroke-width="2.5"/><ellipse cx="75" cy="108" rx="24" ry="8" fill="#7a4a24"/><rect x="58" y="94" width="34" height="14" rx="5" fill="#8b5a2b"/><ellipse cx="75" cy="95" rx="15" ry="4" fill="#15151a"/><circle cx="70" cy="121" r="1.6" fill="#2b2520"/><circle cx="80" cy="121" r="1.6" fill="#2b2520"/></g><g class="dancer"><path d="M385 250 L387 185 Q400 177 413 185 L415 250 Z" fill="#f4ecd9"/><path d="M387 195 h26" stroke="#1d4e89" stroke-width="3"/><circle cx="400" cy="167" r="12" fill="#e8c39e"/><path d="M392 159 a8 5 0 0 1 16 0 Z" fill="#1d4e89"/><path d="M388 165 q-4 6 0 11" fill="none" stroke="#6b4a2b" stroke-width="2"/><path d="M412 165 q4 6 0 11" fill="none" stroke="#6b4a2b" stroke-width="2"/><circle cx="396" cy="167" r="1.4" fill="#2b2520"/><circle cx="404" cy="167" r="1.4" fill="#2b2520"/><path d="M396 172 q4 3 8 0" fill="none" stroke="#8a4b3a" stroke-width="1.4"/></g><g class="dancer b"><path d="M441 250 L445 150 Q465 138 485 150 L489 250 Z" fill="#1c1c24"/><path d="M459 150 L465 175 L471 150 Z" fill="#f4ecd9"/><path d="M445 158 L427 118" stroke="#1c1c24" stroke-width="10" stroke-linecap="round"/><path d="M485 158 L503 118" stroke="#1c1c24" stroke-width="10" stroke-linecap="round"/><circle cx="426" cy="115" r="6" fill="#e8c39e"/><circle cx="504" cy="115" r="6" fill="#e8c39e"/><circle cx="465" cy="122" r="15" fill="#e8c39e"/><path d="M451 124 Q453 156 465 160 Q477 156 479 124 Q465 134 451 124 Z" fill="#9a9a9a"/><ellipse cx="465" cy="109" rx="23" ry="5" fill="#0d0d12"/><path d="M451 109 L453 90 Q465 86 477 90 L479 109 Z" fill="#0d0d12"/><circle cx="460" cy="121" r="1.6" fill="#2b2520"/><circle cx="470" cy="121" r="1.6" fill="#2b2520"/></g></svg>
     <p class="lyrics">Shabbos Kodesh, Shabbos, Shabbos Kodesh!</p>
-    <iframe id="spot" title="Shabbos Kodesh on Spotify" width="100%" height="152" frameborder="0" style="border-radius:12px;border:0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-    <p class="spothint">Press play on the song above.</p>
+    <div id="spotwrap"></div>
+    <p class="spothint">If the song does not start by itself, press play.</p>
     <div class="sbtns"><button class="sclose" onclick="shabClose()">Back to the museum</button></div>
   </div>
 </div>
@@ -396,11 +396,24 @@ document.addEventListener('keydown',function(e){
   typed=(typed+e.key.toLowerCase()).slice(-7);
   if(typed==='shabbat'){typed='';shabOpen();}
 });
-var SPOTIFY='https://open.spotify.com/embed/track/0OxlXn2CmLsdTolLSzMQhF?utm_source=generator&theme=0';
-function shabOpen(){var b=document.getElementById('shab'),f=document.getElementById('spot');
-  if(!f.src)f.src=SPOTIFY; b.classList.add('open','playing');}
-function shabClose(){var b=document.getElementById('shab'),f=document.getElementById('spot');
-  b.classList.remove('open','playing'); f.removeAttribute('src');} // removing the player stops the music
+var SHAB_TRACK='0OxlXn2CmLsdTolLSzMQhF',spotApi=null,spotCtl=null,spotOpen=false;
+// Spotify's player API lets the page press play for you (the browser may still refuse)
+window.onSpotifyIframeApiReady=function(api){spotApi=api;};
+(function(){var sc=document.createElement('script');sc.src='https://open.spotify.com/embed/iframe-api/v1';sc.async=true;document.body.appendChild(sc);})();
+function spotStart(track){
+  var w=document.getElementById('spotwrap');w.innerHTML='<div id="spot"></div>';
+  if(spotApi){
+    spotApi.createController(document.getElementById('spot'),{uri:'spotify:track:'+track,width:'100%',height:152},function(c){
+      spotCtl=c;c.addListener('ready',function(){if(spotOpen)c.play();});});
+  }else{
+    w.innerHTML='<iframe title="Song on Spotify" width="100%" height="152" frameborder="0" style="border-radius:12px;border:0" '+
+      'allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" '+
+      'src="https://open.spotify.com/embed/track/'+track+'?utm_source=generator&theme=0"></iframe>';
+  }
+}
+function spotStop(){spotOpen=false;if(spotCtl){try{spotCtl.destroy();}catch(e){}spotCtl=null;}document.getElementById('spotwrap').innerHTML='';}
+function shabOpen(){var b=document.getElementById('shab');b.classList.add('open','playing');spotOpen=true;spotStart(SHAB_TRACK);}
+function shabClose(){document.getElementById('shab').classList.remove('open','playing');spotStop();}
 
 </script>
 </body></html>

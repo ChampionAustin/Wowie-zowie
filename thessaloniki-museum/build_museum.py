@@ -801,8 +801,8 @@ SHAB_HTML = """
     <h3>Shabbat Shalom!</h3>
     """ + _shab_scene() + """
     <p class="lyrics">Shabbos Kodesh, Shabbos, Shabbos Kodesh!</p>
-    <iframe id="spot" title="Shabbos Kodesh on Spotify" width="100%" height="152" frameborder="0" style="border-radius:12px;border:0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-    <p class="spothint">Press play on the song above.</p>
+    <div id="spotwrap"></div>
+    <p class="spothint">If the song does not start by itself, press play.</p>
     <div class="sbtns"><button class="sclose" onclick="shabClose()">Back to the museum</button></div>
   </div>
 </div>
@@ -815,11 +815,24 @@ document.addEventListener('keydown',function(e){
   typed=(typed+e.key.toLowerCase()).slice(-7);
   if(typed==='shabbat'){typed='';shabOpen();}
 });
-var SPOTIFY='https://open.spotify.com/embed/track/0OxlXn2CmLsdTolLSzMQhF?utm_source=generator&theme=0';
-function shabOpen(){var b=document.getElementById('shab'),f=document.getElementById('spot');
-  if(!f.src)f.src=SPOTIFY; b.classList.add('open','playing');}
-function shabClose(){var b=document.getElementById('shab'),f=document.getElementById('spot');
-  b.classList.remove('open','playing'); f.removeAttribute('src');} // removing the player stops the music
+var SHAB_TRACK='0OxlXn2CmLsdTolLSzMQhF',spotApi=null,spotCtl=null,spotOpen=false;
+// Spotify's player API lets the page press play for you (the browser may still refuse)
+window.onSpotifyIframeApiReady=function(api){spotApi=api;};
+(function(){var sc=document.createElement('script');sc.src='https://open.spotify.com/embed/iframe-api/v1';sc.async=true;document.body.appendChild(sc);})();
+function spotStart(track){
+  var w=document.getElementById('spotwrap');w.innerHTML='<div id="spot"></div>';
+  if(spotApi){
+    spotApi.createController(document.getElementById('spot'),{uri:'spotify:track:'+track,width:'100%',height:152},function(c){
+      spotCtl=c;c.addListener('ready',function(){if(spotOpen)c.play();});});
+  }else{
+    w.innerHTML='<iframe title="Song on Spotify" width="100%" height="152" frameborder="0" style="border-radius:12px;border:0" '+
+      'allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" '+
+      'src="https://open.spotify.com/embed/track/'+track+'?utm_source=generator&theme=0"></iframe>';
+  }
+}
+function spotStop(){spotOpen=false;if(spotCtl){try{spotCtl.destroy();}catch(e){}spotCtl=null;}document.getElementById('spotwrap').innerHTML='';}
+function shabOpen(){var b=document.getElementById('shab');b.classList.add('open','playing');spotOpen=true;spotStart(SHAB_TRACK);}
+function shabClose(){document.getElementById('shab').classList.remove('open','playing');spotStop();}
 """
 
 
