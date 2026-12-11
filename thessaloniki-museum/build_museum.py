@@ -724,8 +724,7 @@ SHAB_CSS = """
 .sbox h3{color:#f2c14e;font-size:1.7rem}
 .sbox svg{width:100%;height:auto;display:block;border-radius:10px;margin:10px 0}
 .lyrics{font-size:1.35rem;min-height:2em;letter-spacing:.02em}
-.lyrics span{opacity:.35;transition:opacity .1s,color .1s}
-.lyrics span.on{opacity:1;color:#f2c14e}
+.spothint{font-family:Arial,sans-serif;font-size:.8rem;color:#c9c2b0;margin:4px 0 0}
 .sbtns{display:flex;gap:8px;justify-content:center;margin-top:8px}
 .sbtns button{font:inherit;min-height:44px;padding:0 18px;border-radius:10px;border:none;cursor:pointer;background:#f2c14e;color:#2b2010}
 .sbtns .sclose{background:#7a4b2a;color:#fff}
@@ -801,8 +800,10 @@ SHAB_HTML = """
   <div class="sbox">
     <h3>Shabbat Shalom!</h3>
     """ + _shab_scene() + """
-    <div class="lyrics" id="lyrics"></div>
-    <div class="sbtns"><button onclick="shabPlay()">Play again</button><button class="sclose" onclick="shabClose()">Back to the museum</button></div>
+    <p class="lyrics">Shabbos Kodesh, Shabbos, Shabbos Kodesh!</p>
+    <iframe id="spot" title="Shabbos Kodesh on Spotify" width="100%" height="152" frameborder="0" style="border-radius:12px;border:0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    <p class="spothint">Press play on the song above.</p>
+    <div class="sbtns"><button class="sclose" onclick="shabClose()">Back to the museum</button></div>
   </div>
 </div>
 """
@@ -814,37 +815,11 @@ document.addEventListener('keydown',function(e){
   typed=(typed+e.key.toLowerCase()).slice(-7);
   if(typed==='shabbat'){typed='';shabOpen();}
 });
-var SONG=[ // [syllable, note in Hz, beats]
- ['Shab-',440,1],['bos',440,1],['Ko-',466.16,1],['desh,',440,2],['',0,1],
- ['Shab-',392,1],['bos,',369.99,1],['Shab-',392,1],['bos',440,1],['Ko-',369.99,1],['desh!',293.66,2],['',0,1],
- ['Shab-',587.33,1],['bos',587.33,1],['Ko-',523.25,1],['desh,',466.16,2],['',0,1],
- ['Shab-',440,1],['bos,',466.16,1],['Shab-',440,1],['bos',392,1],['Ko-',369.99,1],['desh!',293.66,3]];
-var shabCtx=null,shabTimers=[];
-function shabOpen(){document.getElementById('shab').classList.add('open');shabPlay();}
-function shabClose(){shabStop();document.getElementById('shab').classList.remove('open');}
-function shabStop(){shabTimers.forEach(clearTimeout);shabTimers=[];document.getElementById('shab').classList.remove('playing');
-  if(shabCtx){try{shabCtx.close();}catch(e){}shabCtx=null;}}
-function shabPlay(){
-  shabStop();
-  var L=document.getElementById('lyrics'),words=SONG.filter(function(s){return s[0];});
-  L.innerHTML=words.map(function(s){return '<span>'+s[0]+'</span>'+(s[0].slice(-1)==='-'?'':' ');}).join('');
-  var spans=L.querySelectorAll('span'),box=document.getElementById('shab');box.classList.add('playing');
-  var A=window.AudioContext||window.webkitAudioContext,a=null;
-  try{a=shabCtx=new A();}catch(e){}
-  var beat=.3,t=0,wi=0;
-  SONG.forEach(function(s){
-    var start=t,len=s[2]*beat;
-    if(a&&s[1]){var o=a.createOscillator(),g=a.createGain(),v=a.createOscillator(),vg=a.createGain(),at=a.currentTime+.05+start;
-      o.type='triangle';o.frequency.value=s[1];v.frequency.value=5.5;vg.gain.value=4;v.connect(vg);vg.connect(o.frequency);
-      g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(.28,at+.03);g.gain.setValueAtTime(.28,at+len*.75);g.gain.linearRampToValueAtTime(0,at+len*.95);
-      o.connect(g);g.connect(a.destination);o.start(at);v.start(at);o.stop(at+len);v.stop(at+len);
-      var b=a.createOscillator(),bg=a.createGain();b.type='sine';b.frequency.value=s[1]/2;
-      bg.gain.setValueAtTime(.12,at);bg.gain.exponentialRampToValueAtTime(.001,at+.25);b.connect(bg);bg.connect(a.destination);b.start(at);b.stop(at+.3);}
-    if(s[0]){var i=wi++;shabTimers.push(setTimeout(function(){spans.forEach(function(x){x.classList.remove('on');});spans[i].classList.add('on');},(start+.05)*1000));}
-    t+=len;
-  });
-  shabTimers.push(setTimeout(function(){box.classList.remove('playing');spans.forEach(function(x){x.classList.add('on');});},(t+.3)*1000));
-}
+var SPOTIFY='https://open.spotify.com/embed/track/0OxlXn2CmLsdTolLSzMQhF?utm_source=generator&theme=0';
+function shabOpen(){var b=document.getElementById('shab'),f=document.getElementById('spot');
+  if(!f.src)f.src=SPOTIFY; b.classList.add('open','playing');}
+function shabClose(){var b=document.getElementById('shab'),f=document.getElementById('spot');
+  b.classList.remove('open','playing'); f.removeAttribute('src');} // removing the player stops the music
 """
 
 
