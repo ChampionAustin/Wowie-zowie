@@ -714,6 +714,140 @@ document.querySelectorAll('.gpad button').forEach(function(b){
 """
 
 
+# ---------------------------------------------------------------------------
+# Easter egg: type "shabbat" anywhere on the page for a Shabbat song
+# ---------------------------------------------------------------------------
+SHAB_CSS = """
+#shab{position:fixed;inset:0;background:rgba(12,16,40,.9);display:none;z-index:60;padding:12px;overflow:auto}
+#shab.open{display:flex}
+.sbox{margin:auto;background:#1f2a4a;color:#f4ecd9;border-radius:16px;padding:16px;max-width:560px;width:100%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5);border:2px solid #f2c14e}
+.sbox h3{color:#f2c14e;font-size:1.7rem}
+.sbox svg{width:100%;height:auto;display:block;border-radius:10px;margin:10px 0}
+.lyrics{font-size:1.35rem;min-height:2em;letter-spacing:.02em}
+.lyrics span{opacity:.35;transition:opacity .1s,color .1s}
+.lyrics span.on{opacity:1;color:#f2c14e}
+.sbtns{display:flex;gap:8px;justify-content:center;margin-top:8px}
+.sbtns button{font:inherit;min-height:44px;padding:0 18px;border-radius:10px;border:none;cursor:pointer;background:#f2c14e;color:#2b2010}
+.sbtns .sclose{background:#7a4b2a;color:#fff}
+#shab.playing .dancer{animation:hop .42s ease-in-out infinite alternate}
+#shab.playing .dancer.b{animation-delay:.21s}
+@keyframes hop{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+#shab.playing .flame{animation:flick 1s infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+"""
+
+def _shab_scene():
+    skin = "#e8c39e"
+    def man_shtreimel(x):
+        return (f'<g class="dancer"><path d="M{x-24} 250 L{x-20} 150 Q{x} 138 {x+20} 150 L{x+24} 250 Z" fill="#15151a"/>'
+                f'<path d="M{x-6} 150 L{x} 175 L{x+6} 150 Z" fill="#f4ecd9"/>'
+                f'<path d="M{x-20} 158 L{x-40} 120" stroke="#15151a" stroke-width="10" stroke-linecap="round"/>'
+                f'<path d="M{x+20} 158 L{x+40} 120" stroke="#15151a" stroke-width="10" stroke-linecap="round"/>'
+                f'<circle cx="{x-41}" cy="117" r="6" fill="{skin}"/><circle cx="{x+41}" cy="117" r="6" fill="{skin}"/>'
+                f'<circle cx="{x}" cy="122" r="15" fill="{skin}"/>'
+                f'<path d="M{x-14} 124 Q{x-13} 150 {x} 154 Q{x+13} 150 {x+14} 124 Q{x} 134 {x-14} 124 Z" fill="#5a3b24"/>'
+                f'<path d="M{x-15} 118 q-5 8 0 14 q-5 6 0 12" fill="none" stroke="#5a3b24" stroke-width="2.5"/>'
+                f'<path d="M{x+15} 118 q5 8 0 14 q5 6 0 12" fill="none" stroke="#5a3b24" stroke-width="2.5"/>'
+                f'<ellipse cx="{x}" cy="108" rx="24" ry="8" fill="#7a4a24"/><rect x="{x-17}" y="94" width="34" height="14" rx="5" fill="#8b5a2b"/>'
+                f'<ellipse cx="{x}" cy="95" rx="15" ry="4" fill="#15151a"/>'
+                f'<circle cx="{x-5}" cy="121" r="1.6" fill="#2b2520"/><circle cx="{x+5}" cy="121" r="1.6" fill="#2b2520"/></g>')
+    def man_hat(x):
+        return (f'<g class="dancer b"><path d="M{x-24} 250 L{x-20} 150 Q{x} 138 {x+20} 150 L{x+24} 250 Z" fill="#1c1c24"/>'
+                f'<path d="M{x-6} 150 L{x} 175 L{x+6} 150 Z" fill="#f4ecd9"/>'
+                f'<path d="M{x-20} 158 L{x-38} 118" stroke="#1c1c24" stroke-width="10" stroke-linecap="round"/>'
+                f'<path d="M{x+20} 158 L{x+38} 118" stroke="#1c1c24" stroke-width="10" stroke-linecap="round"/>'
+                f'<circle cx="{x-39}" cy="115" r="6" fill="{skin}"/><circle cx="{x+39}" cy="115" r="6" fill="{skin}"/>'
+                f'<circle cx="{x}" cy="122" r="15" fill="{skin}"/>'
+                f'<path d="M{x-14} 124 Q{x-12} 156 {x} 160 Q{x+12} 156 {x+14} 124 Q{x} 134 {x-14} 124 Z" fill="#9a9a9a"/>'
+                f'<ellipse cx="{x}" cy="109" rx="23" ry="5" fill="#0d0d12"/><path d="M{x-14} 109 L{x-12} 90 Q{x} 86 {x+12} 90 L{x+14} 109 Z" fill="#0d0d12"/>'
+                f'<circle cx="{x-5}" cy="121" r="1.6" fill="#2b2520"/><circle cx="{x+5}" cy="121" r="1.6" fill="#2b2520"/></g>')
+    def boy(x):
+        return (f'<g class="dancer"><path d="M{x-15} 250 L{x-13} 185 Q{x} 177 {x+13} 185 L{x+15} 250 Z" fill="#f4ecd9"/>'
+                f'<path d="M{x-13} 195 h26" stroke="#1d4e89" stroke-width="3"/>'
+                f'<circle cx="{x}" cy="167" r="12" fill="{skin}"/><path d="M{x-8} 159 a8 5 0 0 1 16 0 Z" fill="#1d4e89"/>'
+                f'<path d="M{x-12} 165 q-4 6 0 11" fill="none" stroke="#6b4a2b" stroke-width="2"/><path d="M{x+12} 165 q4 6 0 11" fill="none" stroke="#6b4a2b" stroke-width="2"/>'
+                f'<circle cx="{x-4}" cy="167" r="1.4" fill="#2b2520"/><circle cx="{x+4}" cy="167" r="1.4" fill="#2b2520"/>'
+                f'<path d="M{x-4} 172 q4 3 8 0" fill="none" stroke="#8a4b3a" stroke-width="1.4"/></g>')
+    def woman(x):
+        return (f'<g><path d="M{x-20} 250 L{x-16} 160 Q{x} 150 {x+16} 160 L{x+20} 250 Z" fill="#2e4f7a"/>'
+                f'<path d="M{x+14} 172 L{x+34} 160" stroke="#2e4f7a" stroke-width="8" stroke-linecap="round"/><circle cx="{x+36}" cy="158" r="5" fill="{skin}"/>'
+                f'<path d="M{x-14} 172 L{x+6} 168" stroke="#2e4f7a" stroke-width="8" stroke-linecap="round"/>'
+                f'<circle cx="{x}" cy="137" r="14" fill="{skin}"/>'
+                f'<path d="M{x-17} 140 Q{x-18} 116 {x} 116 Q{x+18} 116 {x+17} 140 Q{x+10} 128 {x} 127 Q{x-10} 128 {x-17} 140 Z" fill="#7a2d4f"/>'
+                f'<circle cx="{x-4}" cy="138" r="1.5" fill="#2b2520"/><circle cx="{x+4}" cy="138" r="1.5" fill="#2b2520"/>'
+                f'<path d="M{x-4} 144 q4 3 8 0" fill="none" stroke="#8a4b3a" stroke-width="1.4"/></g>')
+    o = ['<svg viewBox="0 0 520 270" role="img" aria-label="Illustration: a family in traditional Shabbat clothes singing and dancing around a Shabbat table with candles and challah">',
+         '<defs><linearGradient id="sn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151a36"/><stop offset="1" stop-color="#3a2f55"/></linearGradient>'
+         '<radialGradient id="glow"><stop offset="0" stop-color="#ffe7a3" stop-opacity=".7"/><stop offset="1" stop-color="#ffe7a3" stop-opacity="0"/></radialGradient></defs>',
+         '<rect width="520" height="270" fill="url(#sn)"/>',
+         '<rect x="205" y="18" width="110" height="80" rx="6" fill="#0e1330" stroke="#8a7458" stroke-width="3"/><line x1="260" y1="18" x2="260" y2="98" stroke="#8a7458" stroke-width="3"/>',
+         '<circle cx="232" cy="40" r="2" fill="#fff"/><circle cx="290" cy="34" r="2" fill="#fff"/><circle cx="278" cy="70" r="1.6" fill="#fff"/>',
+         '<circle cx="230" cy="160" r="70" fill="url(#glow)"/>',
+         '<rect y="250" width="520" height="20" fill="#5c3f2a"/>',
+         woman(170),
+         # table
+         '<path d="M185 200 L345 200 L345 236 L185 236 Z" fill="#fbf5e6"/><rect x="195" y="236" width="8" height="16" fill="#5c3f2a"/><rect x="327" y="236" width="8" height="16" fill="#5c3f2a"/>',
+         '<rect x="218" y="168" width="7" height="32" fill="#f4ecd9"/><rect x="238" y="168" width="7" height="32" fill="#f4ecd9"/>',
+         '<path class="flame" d="M221.5 154 C227 162 226 168 221.5 169 C217 168 216 162 221.5 154 Z" fill="#f2c14e"/>',
+         '<path class="flame" d="M241.5 154 C247 162 246 168 241.5 169 C237 168 236 162 241.5 154 Z" fill="#f2c14e"/>',
+         '<ellipse cx="285" cy="192" rx="26" ry="9" fill="#c98b2b"/><path d="M262 190 q8 -8 16 0 q8 -8 16 0 q8 -8 14 0" fill="none" stroke="#9a6420" stroke-width="2"/>',
+         '<path d="M318 172 h16 q0 14 -8 16 v6 h6 v4 h-16 v-4 h6 v-6 q-8 -2 -8 -16 Z" fill="#d4af37"/>',
+         man_shtreimel(75), boy(400), man_hat(465),
+         '</svg>']
+    return "".join(o)
+
+
+SHAB_HTML = """
+<div id="shab" role="dialog" aria-label="Shabbat surprise">
+  <div class="sbox">
+    <h3>Shabbat Shalom!</h3>
+    """ + _shab_scene() + """
+    <div class="lyrics" id="lyrics"></div>
+    <div class="sbtns"><button onclick="shabPlay()">Play again</button><button class="sclose" onclick="shabClose()">Back to the museum</button></div>
+  </div>
+</div>
+"""
+
+SHAB_JS = r"""
+var typed='';
+document.addEventListener('keydown',function(e){
+  if(!e.key||e.key.length!==1)return;
+  typed=(typed+e.key.toLowerCase()).slice(-7);
+  if(typed==='shabbat'){typed='';shabOpen();}
+});
+var SONG=[ // [syllable, note in Hz, beats]
+ ['Shab-',440,1],['bos',440,1],['Ko-',466.16,1],['desh,',440,2],['',0,1],
+ ['Shab-',392,1],['bos,',369.99,1],['Shab-',392,1],['bos',440,1],['Ko-',369.99,1],['desh!',293.66,2],['',0,1],
+ ['Shab-',587.33,1],['bos',587.33,1],['Ko-',523.25,1],['desh,',466.16,2],['',0,1],
+ ['Shab-',440,1],['bos,',466.16,1],['Shab-',440,1],['bos',392,1],['Ko-',369.99,1],['desh!',293.66,3]];
+var shabCtx=null,shabTimers=[];
+function shabOpen(){document.getElementById('shab').classList.add('open');shabPlay();}
+function shabClose(){shabStop();document.getElementById('shab').classList.remove('open');}
+function shabStop(){shabTimers.forEach(clearTimeout);shabTimers=[];document.getElementById('shab').classList.remove('playing');
+  if(shabCtx){try{shabCtx.close();}catch(e){}shabCtx=null;}}
+function shabPlay(){
+  shabStop();
+  var L=document.getElementById('lyrics'),words=SONG.filter(function(s){return s[0];});
+  L.innerHTML=words.map(function(s){return '<span>'+s[0]+'</span>'+(s[0].slice(-1)==='-'?'':' ');}).join('');
+  var spans=L.querySelectorAll('span'),box=document.getElementById('shab');box.classList.add('playing');
+  var A=window.AudioContext||window.webkitAudioContext,a=null;
+  try{a=shabCtx=new A();}catch(e){}
+  var beat=.3,t=0,wi=0;
+  SONG.forEach(function(s){
+    var start=t,len=s[2]*beat;
+    if(a&&s[1]){var o=a.createOscillator(),g=a.createGain(),v=a.createOscillator(),vg=a.createGain(),at=a.currentTime+.05+start;
+      o.type='triangle';o.frequency.value=s[1];v.frequency.value=5.5;vg.gain.value=4;v.connect(vg);vg.connect(o.frequency);
+      g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(.28,at+.03);g.gain.setValueAtTime(.28,at+len*.75);g.gain.linearRampToValueAtTime(0,at+len*.95);
+      o.connect(g);g.connect(a.destination);o.start(at);v.start(at);o.stop(at+len);v.stop(at+len);
+      var b=a.createOscillator(),bg=a.createGain();b.type='sine';b.frequency.value=s[1]/2;
+      bg.gain.setValueAtTime(.12,at);bg.gain.exponentialRampToValueAtTime(.001,at+.25);b.connect(bg);bg.connect(a.destination);b.start(at);b.stop(at+.3);}
+    if(s[0]){var i=wi++;shabTimers.push(setTimeout(function(){spans.forEach(function(x){x.classList.remove('on');});spans[i].classList.add('on');},(start+.05)*1000));}
+    t+=len;
+  });
+  shabTimers.push(setTimeout(function(){box.classList.remove('playing');spans.forEach(function(x){x.classList.add('on');});},(t+.3)*1000));
+}
+"""
+
+
 def build():
     colors = ["#1d4e89", "#2e7d6b", "#b08d57", "#3b3b4f", "#7a4b2a"]
     doors = "".join(
@@ -837,6 +971,7 @@ h1,h2,h3{{font-weight:normal;margin:0}}
 .room.dark .src,.room.dark .src a{{color:#c9c2b0}}
 .room.dark .back{{background:transparent;color:#f2c14e;border-color:#f2c14e;display:block}}
 {GAME_CSS}
+{SHAB_CSS}
 /* Curator */
 #curator ul{{padding-left:1.2em}}
 #curator li{{margin:4px 0}}
@@ -878,6 +1013,7 @@ h1,h2,h3{{font-weight:normal;margin:0}}
   <button class="back" onclick="go('lobby')">&larr; Back to Lobby</button> </section>
 
 {GAME_HTML}
+{SHAB_HTML}
 <script>
 function imgFail(img){{
   var fig=img.closest('.photo'); var media=img.closest('.media')||img.closest('.hero-photo');
@@ -908,6 +1044,7 @@ function lightCandle(){{
   document.getElementById('candleCount').textContent = lit===1 ? '1 candle lit' : lit+' candles lit';
 }}
 {GAME_JS}
+{SHAB_JS}
 </script>
 </body></html>"""
 
