@@ -153,6 +153,28 @@ h1,h2,h3{font-weight:normal;margin:0}
 .flash{position:fixed;inset:0;background:#fff7d6;z-index:75;animation:flash .7s ease-out forwards;pointer-events:none}
 @keyframes flash{from{opacity:.95}to{opacity:0}}
 
+
+#egg{position:fixed;inset:0;background:rgba(12,16,40,.9);display:none;z-index:65;padding:12px;overflow:hidden}
+#egg.open{display:flex}
+#egg .sbox p{margin:6px 0}
+#egg svg.big{width:100%;max-width:320px;height:auto;display:block;margin:8px auto}
+.dreidel{transform-origin:50% 60%;transform-box:fill-box}
+.dreidel.spin{animation:dspin 2.6s cubic-bezier(.2,.6,.3,1) forwards}
+@keyframes dspin{0%{transform:rotate(0)}15%{transform:rotate(25deg)}30%{transform:rotate(-25deg)}45%{transform:rotate(18deg)}60%{transform:rotate(-14deg)}75%{transform:rotate(8deg)}90%{transform:rotate(-4deg)}100%{transform:rotate(0)}}
+.dletter{font-size:3.4rem;color:#f2c14e;line-height:1;margin:4px 0;font-family:'Times New Roman',serif}
+.glassL{animation:clinkL 1s ease-in-out 2 alternate}
+.glassR{animation:clinkR 1s ease-in-out 2 alternate}
+@keyframes clinkL{from{transform:translateX(-40px) rotate(-12deg)}to{transform:translateX(0) rotate(8deg)}}
+@keyframes clinkR{from{transform:translateX(40px) rotate(12deg)}to{transform:translateX(0) rotate(-8deg)}}
+.glassL,.glassR{transform-box:fill-box;transform-origin:50% 100%}
+.conf{position:fixed;top:-20px;width:10px;height:14px;z-index:80;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.knot{fill:#f0cf8e;stroke:#c9944a;stroke-width:2;opacity:0;animation:pop .35s ease-out forwards,bake 1.2s ease-in 3.2s forwards}
+@keyframes pop{from{opacity:0}to{opacity:1}}
+@keyframes bake{to{fill:#c27a2c;stroke:#8a4f1c}}
+.seeds{opacity:0;animation:seeds .6s ease-out forwards}
+@keyframes seeds{to{opacity:1}}
+
 /* Curator */
 #curator ul{padding-left:1.2em}
 #curator li{margin:4px 0}
@@ -310,6 +332,13 @@ h1,h2,h3{font-weight:normal;margin:0}
   </div>
 </div>
 
+
+<div id="egg" role="dialog" aria-label="Surprise">
+  <div class="sbox"><div id="eggbody"></div>
+    <div class="sbtns"><button id="eggagain" onclick="eggAgain()">Again!</button><button class="sclose" onclick="eggClose()">Back to the museum</button></div>
+  </div>
+</div>
+
 <script>
 function imgFail(img){
   var fig=img.closest('.photo'); var media=img.closest('.media')||img.closest('.hero-photo');
@@ -448,6 +477,9 @@ document.addEventListener('keydown',function(e){
   typed=(typed+e.key.toLowerCase()).slice(-12);
   if(typed.slice(-7)==='shabbat'){typed='';shabOpen();}
   else if(CHANUKAH.test(typed)){typed='';giftShow();}
+  else if(/dreidel$|dreidl$/.test(typed)){typed='';eggShow('dreidel');}
+  else if(/l'?e?chaim$|l'?e?hayim$|l'?e?chayim$/.test(typed)){typed='';eggShow('lchaim');}
+  else if(/challah$|chala$|challa$|hallah$/.test(typed)){typed='';eggShow('challah');}
   else if(typed.slice(-3)==='jew'&&!document.getElementById('hava').classList.contains('open')){typed='';havaOpen();}
 });
 var SHAB_TRACK='0OxlXn2CmLsdTolLSzMQhF',spotApi=null,spotCtl=null,spotOpen=false;
@@ -492,6 +524,56 @@ function giftOpenBox(){
     setTimeout(function(){document.querySelectorAll('.gelt,.flash').forEach(function(x){x.remove();});
       g.classList.remove('open','boom');giftBusy=false;go('outside');},1500);
   },650);
+}
+
+
+var eggKind='';
+function eggShow(kind){eggKind=kind;document.getElementById('egg').classList.add('open');eggAgain();}
+function eggClose(){document.getElementById('egg').classList.remove('open');document.querySelectorAll('.conf').forEach(function(x){x.remove();});}
+function eggAgain(){({dreidel:dreidel,lchaim:lchaim,challah:challah})[eggKind]();}
+function tone(freqs,len,type,vol){try{var A=window.AudioContext||window.webkitAudioContext,a=new A(),t=a.currentTime;
+  freqs.forEach(function(f,i){var o=a.createOscillator(),g=a.createGain(),s=t+i*len*.6;o.type=type||'sine';o.frequency.value=f;
+  g.gain.setValueAtTime(vol||.2,s);g.gain.exponentialRampToValueAtTime(.001,s+len);o.connect(g);g.connect(a.destination);o.start(s);o.stop(s+len);});}catch(e){}}
+
+var SIDES=[['נ','Nun','Nisht: nothing happens. Your turn is over.'],
+           ['ג','Gimel','Gantz: you win the whole pot!'],
+           ['ה','Hei','Halb: you win half the pot.'],
+           ['ש','Shin','Shtel: put one in the pot.']];
+function dreidel(){
+  var b=document.getElementById('eggbody');
+  b.innerHTML='<h3>Spin the Dreidel!</h3><svg class="big" viewBox="0 0 200 220"><g class="dreidel spin">'+
+    '<rect x="95" y="10" width="10" height="34" rx="4" fill="#b8862b"/><path d="M45 44 H155 V140 L100 205 L45 140 Z" fill="#1d4e89" stroke="#f2c14e" stroke-width="4"/>'+
+    '<path d="M155 44 L175 56 V150 L100 205 L155 140 Z" fill="#163d6b"/><text id="dface" x="100" y="120" text-anchor="middle" font-size="64" fill="#f2c14e" font-family="Times New Roman,serif">נ</text></g></svg>'+
+    '<p class="dletter" id="dres">&nbsp;</p><p id="dtext">Spinning...</p><p style="font-size:.85rem;color:#c9c2b0">The four letters stand for <i>Nes Gadol Haya Sham</i>: "A great miracle happened there."</p>';
+  var face=document.getElementById('dface'),i=0,spin=setInterval(function(){face.textContent=SIDES[i++%4][0];tone([300+Math.random()*200],.05,'triangle',.05);},110);
+  setTimeout(function(){clearInterval(spin);var s=SIDES[Math.floor(Math.random()*4)];face.textContent=s[0];
+    document.getElementById('dres').textContent=s[0]+'  '+s[1];document.getElementById('dtext').textContent=s[2];
+    tone(s[1]==='Gimel'?[523,659,784,1047]:[440,554],.3,'triangle',.18);},2600);
+}
+function lchaim(){
+  var b=document.getElementById('eggbody');
+  b.innerHTML='<h3>L’Chaim! To Life!</h3><svg class="big" viewBox="0 0 220 180">'+
+    '<g class="glassL"><path d="M60 40 H100 L94 100 Q80 112 66 100 Z" fill="#9b1d3a" opacity=".9"/><path d="M60 40 H100 L94 100 Q80 112 66 100 Z" fill="none" stroke="#e9f2f7" stroke-width="3"/><rect x="78" y="108" width="4" height="40" fill="#e9f2f7"/><rect x="62" y="146" width="36" height="5" rx="2" fill="#e9f2f7"/></g>'+
+    '<g class="glassR"><path d="M120 40 H160 L154 100 Q140 112 126 100 Z" fill="#9b1d3a" opacity=".9"/><path d="M120 40 H160 L154 100 Q140 112 126 100 Z" fill="none" stroke="#e9f2f7" stroke-width="3"/><rect x="138" y="108" width="4" height="40" fill="#e9f2f7"/><rect x="122" y="146" width="36" height="5" rx="2" fill="#e9f2f7"/></g>'+
+    '<g fill="#f2c14e"><path d="M110 20 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 Z"/></g></svg>'+
+    '<p>"L’chaim" means "to life." Jews say it when they raise a glass at happy moments like weddings and holidays.</p>';
+  setTimeout(function(){tone([1568,2093],.6,'sine',.15);},1000);setTimeout(function(){tone([1568,2093],.6,'sine',.15);},3000);
+  var cols=['#f2c14e','#1d4e89','#a8322d','#2e7d6b','#f4ecd9','#e8762b'];
+  for(var i=0;i<90;i++){var c=document.createElement('div');c.className='conf';c.style.left=Math.random()*100+'vw';
+    c.style.background=cols[i%cols.length];c.style.animationDuration=(2+Math.random()*2.5)+'s';c.style.animationDelay=(Math.random()*1.5)+'s';document.body.appendChild(c);}
+  setTimeout(function(){document.querySelectorAll('.conf').forEach(function(x){x.remove();});},6500);
+}
+function challah(){
+  var b=document.getElementById('eggbody'),parts='',seeds='',n=0;
+  // a braided loaf: overlapping tilted pieces that pop in one by one, then bake golden
+  for(var k=0;k<7;k++){var x=60+k*33,w=34-Math.abs(k-3)*3;
+    parts+='<ellipse class="knot" cx="'+x+'" cy="92" rx="'+w+'" ry="'+(w*.62)+'" transform="rotate(-28 '+x+' 92)" style="animation-delay:'+(n++*.22)+'s"/>';
+    parts+='<ellipse class="knot" cx="'+(x+16)+'" cy="100" rx="'+w+'" ry="'+(w*.62)+'" transform="rotate(28 '+(x+16)+' 100)" style="animation-delay:'+(n++*.22)+'s"/>';}
+  for(var i=0;i<45;i++)seeds+='<ellipse cx="'+(45+Math.random()*235)+'" cy="'+(78+Math.random()*34)+'" rx="2.2" ry="1.2" fill="#fbf5e6"/>';
+  b.innerHTML='<h3>Braiding the Challah</h3><svg class="big" viewBox="0 0 320 170"><ellipse cx="160" cy="140" rx="145" ry="14" fill="#5c3f2a"/>'+parts+
+    '<g class="seeds" style="animation-delay:'+(n*.22+.9)+'s">'+seeds+'</g></svg>'+
+    '<p>Challah is the braided bread eaten on Shabbat and holidays. Families say a blessing over two loaves, one for each portion of manna the Israelites got in the desert before Shabbat.</p>';
+  setTimeout(function(){tone([523,659,784],.35,'triangle',.15);},(n*.22+1)*1000);
 }
 
 </script>
