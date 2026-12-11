@@ -271,7 +271,7 @@ h1,h2,h3{font-weight:normal;margin:0}
     <svg viewBox="0 0 520 270" role="img" aria-label="Illustration: people dancing the hora in a circle, holding hands, under festive lights"><defs><linearGradient id="hn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2650"/><stop offset="1" stop-color="#4a3a6a"/></linearGradient></defs><rect width="520" height="270" fill="url(#hn)"/><path d="M0 40 Q130 80 260 45 Q390 80 520 40" fill="none" stroke="#3b3027" stroke-width="1.5"/><circle cx="20" cy="46" r="5" fill="#f2c14e"/><circle cx="60" cy="51" r="5" fill="#e8762b"/><circle cx="100" cy="61" r="5" fill="#9cc7f0"/><circle cx="140" cy="68" r="5" fill="#f4ecd9"/><circle cx="180" cy="65" r="5" fill="#f2c14e"/><circle cx="220" cy="56" r="5" fill="#e8762b"/><circle cx="260" cy="47" r="5" fill="#9cc7f0"/><circle cx="300" cy="47" r="5" fill="#f4ecd9"/><circle cx="340" cy="56" r="5" fill="#f2c14e"/><circle cx="380" cy="65" r="5" fill="#e8762b"/><circle cx="420" cy="68" r="5" fill="#9cc7f0"/><circle cx="460" cy="61" r="5" fill="#f4ecd9"/><circle cx="500" cy="51" r="5" fill="#f2c14e"/><ellipse cx="260" cy="215" rx="205" ry="70" fill="#2a2140"/><path d="M260.0 133.0 Q318.3 119.0 376.7 145.1" fill="none" stroke="#e8c39e" stroke-width="3" stroke-linecap="round"/><g class="dancer"><path d="M249.0 167.0 L252.0 127.0 Q260.0 122.0 268.0 127.0 L271.0 167.0 Z" fill="#6b2d5c"/><circle cx="260.0" cy="115.0" r="9.0" fill="#e8c39e"/><path d="M251.0 112.0 a9.0 6.0 0 0 1 18.0 0 Z" fill="#2b2520"/></g><path d="M143.3 145.1 Q201.7 119.0 260.0 133.0" fill="none" stroke="#e8c39e" stroke-width="3" stroke-linecap="round"/><g class="dancer b"><path d="M131.7 181.1 L134.9 138.7 Q143.3 133.4 151.8 138.7 L155.0 181.1 Z" fill="#b08d57"/><circle cx="143.3" cy="126.0" r="9.5" fill="#c98e62"/><path d="M133.8 122.8 a9.5 6.4 0 0 1 19.1 0 Z" fill="#2b2520"/></g><path d="M376.7 145.1 Q400.8 131.1 425.0 174.2" fill="none" stroke="#e8c39e" stroke-width="3" stroke-linecap="round"/><g class="dancer b"><path d="M365.0 181.1 L368.2 138.7 Q376.7 133.4 385.1 138.7 L388.3 181.1 Z" fill="#e8762b"/><circle cx="376.7" cy="126.0" r="9.5" fill="#d9a77c"/><path d="M367.1 122.8 a9.5 6.4 0 0 1 19.1 0 Z" fill="#2b2520"/></g><path d="M95.0 174.2 Q119.2 131.1 143.3 145.1" fill="none" stroke="#e8c39e" stroke-width="3" stroke-linecap="round"/><g class="dancer"><path d="M81.8 215.0 L85.4 167.0 Q95.0 161.0 104.6 167.0 L108.2 215.0 Z" fill="#2e7d6b"/><circle cx="95.0" cy="152.6" r="10.8" fill="#f0cfa8"/><path d="M84.2 149.0 a10.8 7.2 0 0 1 21.6 0 Z" fill="#2b2520"/></g><path d="M425.0 174.2 Q400.8 160.2 376.7 203.3" fill="none" stroke="#e8c39e" stroke-width="3" stroke-linecap="round"/><g class="dancer"><path d="M411.8 215.0 L415.4 167.0 Q425.0 161.0 434.6 167.0 L438.2 215.0 Z" fill="#3b4a5a"/><circle cx="425.0" cy="152.6" r="10.8" fill="#f0cfa8"/><path d="M414.2 149.0 a10.8 7.2 0 0 1 21.6 0 Z" fill="#2b2520"/></g><path d="M143.3 203.3 Q119.2 160.2 95.0 174.2" fill="none" stroke="#e8c39e" stroke-width="3" stroke-linecap="round"/><g class="dancer b"><path d="M128.6 248.9 L132.6 195.3 Q143.3 188.6 154.1 195.3 L158.1 248.9 Z" fill="#a8322d"/><circle cx="143.3" cy="179.2" r="12.1" fill="#d9a77c"/><path d="M131.3 175.2 a12.1 8.0 0 0 1 24.1 0 Z" fill="#2b2520"/></g><path d="M376.7 203.3 Q318.3 189.3 260.0 215.4" fill="none" stroke="#e8c39e" stroke-width="3" stroke-linecap="round"/><g class="dancer b"><path d="M361.9 248.9 L365.9 195.3 Q376.7 188.6 387.4 195.3 L391.4 248.9 Z" fill="#7a4b2a"/><circle cx="376.7" cy="179.2" r="12.1" fill="#c98e62"/><path d="M364.6 175.2 a12.1 8.0 0 0 1 24.1 0 Z" fill="#2b2520"/></g><path d="M260.0 215.4 Q201.7 189.3 143.3 203.3" fill="none" stroke="#e8c39e" stroke-width="3" stroke-linecap="round"/><g class="dancer"><path d="M244.6 263.0 L248.8 207.0 Q260.0 200.0 271.2 207.0 L275.4 263.0 Z" fill="#1d4e89"/><circle cx="260.0" cy="190.2" r="12.6" fill="#e8c39e"/><path d="M247.4 186.0 a12.6 8.4 0 0 1 25.2 0 Z" fill="#2b2520"/></g></svg>
     <p class="lyrics">Let us rejoice and be glad!</p>
     <div id="havawrap"></div>
-    <p class="spothint">Press play to hear the whole song.</p>
+    <p class="spothint">If the song does not start by itself, press play.</p>
     <div class="sbtns"><button class="sclose" onclick="havaClose()">Back to the museum</button></div>
   </div>
 </div>
@@ -435,26 +435,9 @@ function shabOpen(){var b=document.getElementById('shab');b.classList.add('open'
 function shabClose(){document.getElementById('shab').classList.remove('open','playing');spotStop();}
 
 
-var HAVA_TRACK='2paEmQxAjUlfp9Q48TtyaR',havaCtx=null;
-// The famous opening ("Ha-va na-gi-la, ha-va na-gi-la...") is a traditional folk tune,
-// so the page plays it itself straight away; the full song is in the Spotify player below.
-var A4=440,C5=523.25,Bb4=466.16,G4=392,Fs4=369.99;
-var HAVA_TUNE=[[A4,.5],[A4,.5],[C5,1],[Bb4,.5],[A4,1.5],
-               [A4,.5],[A4,.5],[C5,1],[Bb4,.5],[A4,1.5],
-               [A4,.5],[A4,.5],[C5,1],[Bb4,.5],[A4,.5],[G4,.5],[Bb4,.5],[A4,.5],[G4,.5],[Fs4,2]];
-function havaTune(){
-  try{var A=window.AudioContext||window.webkitAudioContext,a=havaCtx=new A(),t=a.currentTime+.05;
-    [.3,.24].forEach(function(beat){
-      HAVA_TUNE.forEach(function(n){var len=n[1]*beat,o=a.createOscillator(),g=a.createGain(),b=a.createOscillator(),bg=a.createGain();
-        o.type='square';o.frequency.value=n[0];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+.02);
-        g.gain.setValueAtTime(.09,t+len*.7);g.gain.linearRampToValueAtTime(0,t+len*.95);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+len);
-        b.type='triangle';b.frequency.value=146.83;bg.gain.setValueAtTime(.18,t);bg.gain.exponentialRampToValueAtTime(.001,t+.18);
-        b.connect(bg);bg.connect(a.destination);b.start(t);b.stop(t+.2);t+=len;});
-      t+=.25;});
-  }catch(e){}
-}
-function havaOpen(){var b=document.getElementById('hava');b.classList.add('open','playing');havaTune();spotOpen=false;spotStart(HAVA_TRACK,'havawrap');}
-function havaClose(){document.getElementById('hava').classList.remove('open','playing');if(havaCtx){try{havaCtx.close();}catch(e){}havaCtx=null;}spotStop('havawrap');}
+var HAVA_TRACK='2paEmQxAjUlfp9Q48TtyaR';
+function havaOpen(){var b=document.getElementById('hava');b.classList.add('open','playing');spotOpen=true;spotStart(HAVA_TRACK,'havawrap');}
+function havaClose(){document.getElementById('hava').classList.remove('open','playing');spotStop('havawrap');}
 
 </script>
 </body></html>
