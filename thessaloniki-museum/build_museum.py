@@ -876,11 +876,19 @@ def _hora_scene():
     return "".join(o)
 
 
+def _hava_picture():
+    # the picture is packed into the page itself, so nothing extra has to be uploaded
+    import base64, os
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "hava-dancing.jpg")
+    data = base64.b64encode(open(path, "rb").read()).decode()
+    return f'<img class="havaimg" src="data:image/jpeg;base64,{data}" alt="Hasidic men in black coats and hats dancing together in a circle">'
+
+
 HAVA_HTML = """
 <div id="hava" class="eggpop" role="dialog" aria-label="Hava Nagila surprise">
   <div class="sbox">
     <h3>Hava Nagila!</h3>
-    """ + _hora_scene() + """
+    """ + _hava_picture() + """
     <p class="lyrics">Let us rejoice and be glad!</p>
     <div id="havawrap"></div>
     <p class="spothint">If the song does not start by itself, press play.</p>
@@ -894,6 +902,8 @@ HAVA_CSS = """
 #hava.open{display:flex}
 #hava.playing .dancer{animation:hop .38s ease-in-out infinite alternate}
 #hava.playing .dancer.b{animation-delay:.19s}
+.havaimg{width:100%;height:auto;display:block;border-radius:10px;margin:10px 0;image-rendering:auto}
+#hava.playing .havaimg{animation:hop .38s ease-in-out infinite alternate}
 """
 
 HAVA_JS = r"""
