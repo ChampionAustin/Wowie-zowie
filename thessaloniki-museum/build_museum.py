@@ -883,7 +883,7 @@ HAVA_HTML = """
     """ + _hora_scene() + """
     <p class="lyrics">Let us rejoice and be glad!</p>
     <div id="havawrap"></div>
-    <p class="spothint">If the song does not start by itself, press play.</p>
+    <p class="spothint">Press play to hear the whole song.</p>
     <div class="sbtns"><button class="sclose" onclick="havaClose()">Back to the museum</button></div>
   </div>
 </div>
@@ -897,9 +897,26 @@ HAVA_CSS = """
 """
 
 HAVA_JS = r"""
-var HAVA_TRACK='2paEmQxAjUlfp9Q48TtyaR';
-function havaOpen(){var b=document.getElementById('hava');b.classList.add('open','playing');spotOpen=true;spotStart(HAVA_TRACK,'havawrap');}
-function havaClose(){document.getElementById('hava').classList.remove('open','playing');spotStop('havawrap');}
+var HAVA_TRACK='2paEmQxAjUlfp9Q48TtyaR',havaCtx=null;
+// The famous opening ("Ha-va na-gi-la, ha-va na-gi-la...") is a traditional folk tune,
+// so the page plays it itself straight away; the full song is in the Spotify player below.
+var A4=440,C5=523.25,Bb4=466.16,G4=392,Fs4=369.99;
+var HAVA_TUNE=[[A4,.5],[A4,.5],[C5,1],[Bb4,.5],[A4,1.5],
+               [A4,.5],[A4,.5],[C5,1],[Bb4,.5],[A4,1.5],
+               [A4,.5],[A4,.5],[C5,1],[Bb4,.5],[A4,.5],[G4,.5],[Bb4,.5],[A4,.5],[G4,.5],[Fs4,2]];
+function havaTune(){
+  try{var A=window.AudioContext||window.webkitAudioContext,a=havaCtx=new A(),t=a.currentTime+.05;
+    [.3,.24].forEach(function(beat){
+      HAVA_TUNE.forEach(function(n){var len=n[1]*beat,o=a.createOscillator(),g=a.createGain(),b=a.createOscillator(),bg=a.createGain();
+        o.type='square';o.frequency.value=n[0];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+.02);
+        g.gain.setValueAtTime(.09,t+len*.7);g.gain.linearRampToValueAtTime(0,t+len*.95);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+len);
+        b.type='triangle';b.frequency.value=146.83;bg.gain.setValueAtTime(.18,t);bg.gain.exponentialRampToValueAtTime(.001,t+.18);
+        b.connect(bg);bg.connect(a.destination);b.start(t);b.stop(t+.2);t+=len;});
+      t+=.25;});
+  }catch(e){}
+}
+function havaOpen(){var b=document.getElementById('hava');b.classList.add('open','playing');havaTune();spotOpen=false;spotStart(HAVA_TRACK,'havawrap');}
+function havaClose(){document.getElementById('hava').classList.remove('open','playing');if(havaCtx){try{havaCtx.close();}catch(e){}havaCtx=null;}spotStop('havawrap');}
 """
 
 
