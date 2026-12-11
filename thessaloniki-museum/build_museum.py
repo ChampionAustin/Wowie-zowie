@@ -9,6 +9,8 @@ from html import escape
 
 CURATOR_NAME = "Austin Abenhaim"
 AI_USED = "Claude (made by Anthropic)"
+# The drawn postcard of Salonika on the outside page. Set to True to show it again.
+SHOW_OUTSIDE_DRAWING = False
 CURATOR_PARAGRAPH = (
     "[Write this in your own words.] Describe the prompt you gave the AI "
     "(for example: you gave it your finished research packet and the rubric and asked it "
@@ -579,6 +581,11 @@ def build():
     credits = "".join(f'<li><a href="{e(photo_page(f))}" target="_blank" rel="noopener">{e(cap)}</a> ({e(cr)})</li>' for v in PHOTOS.values() for f, cap, cr in v)
     approved = "".join(f'<li><a href="{e(u)}" target="_blank" rel="noopener">{e(n)}</a></li>' for n, u in APPROVED)
 
+    outside_drawing = ""
+    if SHOW_OUTSIDE_DRAWING:
+        outside_drawing = (f'<div class="postcard">{SCENES["outside"][0]()}</div>'
+                           f'<p class="cap">{e(SCENES["outside"][1])}</p>')
+
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The World That Was — Thessaloniki (Salonika), Greece</title>
@@ -687,8 +694,7 @@ h1,h2,h3{{font-weight:normal;margin:0}}
   <h1>The World That Was</h1>
   <p class="sub">Thessaloniki (Salonika), Greece</p>
   <div class="hero-photo">{photos_html('outside')}</div>
-  <div class="postcard">{SCENES['outside'][0]()}</div>
-  <p class="cap">{e(SCENES['outside'][1])}</p>
+  {outside_drawing}
   <div class="plaque">A civilization, not a number.</div><br>
   <p>Curated by <strong>{e(CURATOR_NAME)}</strong></p>
   <button class="btn" onclick="go('lobby')">Enter the Museum &rarr;</button> </section>
