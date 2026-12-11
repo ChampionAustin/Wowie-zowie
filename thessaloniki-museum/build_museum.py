@@ -814,13 +814,14 @@ document.addEventListener('keydown',function(e){
   if(!e.key||e.key.length!==1)return;
   typed=(typed+e.key.toLowerCase()).slice(-7);
   if(typed==='shabbat'){typed='';shabOpen();}
+  else if(typed.slice(-3)==='jew'&&!document.getElementById('hava').classList.contains('open')){typed='';havaOpen();}
 });
 var SHAB_TRACK='0OxlXn2CmLsdTolLSzMQhF',spotApi=null,spotCtl=null,spotOpen=false;
 // Spotify's player API lets the page press play for you (the browser may still refuse)
 window.onSpotifyIframeApiReady=function(api){spotApi=api;};
 (function(){var sc=document.createElement('script');sc.src='https://open.spotify.com/embed/iframe-api/v1';sc.async=true;document.body.appendChild(sc);})();
-function spotStart(track){
-  var w=document.getElementById('spotwrap');w.innerHTML='<div id="spot"></div>';
+function spotStart(track,box){
+  var w=document.getElementById(box||'spotwrap');w.innerHTML='<div id="spot"></div>';
   if(spotApi){
     spotApi.createController(document.getElementById('spot'),{uri:'spotify:track:'+track,width:'100%',height:152},function(c){
       spotCtl=c;c.addListener('ready',function(){if(spotOpen)c.play();});});
@@ -830,9 +831,75 @@ function spotStart(track){
       'src="https://open.spotify.com/embed/track/'+track+'?utm_source=generator&theme=0"></iframe>';
   }
 }
-function spotStop(){spotOpen=false;if(spotCtl){try{spotCtl.destroy();}catch(e){}spotCtl=null;}document.getElementById('spotwrap').innerHTML='';}
+function spotStop(box){spotOpen=false;if(spotCtl){try{spotCtl.destroy();}catch(e){}spotCtl=null;}document.getElementById(box||'spotwrap').innerHTML='';}
 function shabOpen(){var b=document.getElementById('shab');b.classList.add('open','playing');spotOpen=true;spotStart(SHAB_TRACK);}
 function shabClose(){document.getElementById('shab').classList.remove('open','playing');spotStop();}
+"""
+
+
+# ---------------------------------------------------------------------------
+# Easter egg: type "jew" for Hava Nagila
+# ---------------------------------------------------------------------------
+def _hora_scene():
+    import math
+    skin = ["#e8c39e", "#d9a77c", "#f0cfa8", "#c98e62"]
+    cloth = ["#1d4e89", "#a8322d", "#2e7d6b", "#b08d57", "#6b2d5c", "#e8762b", "#3b4a5a", "#7a4b2a"]
+    n, cx, cy, rx, ry = 8, 260, 175, 165, 48
+    pts = []
+    for i in range(n):
+        a = math.pi / 2 + i * 2 * math.pi / n
+        pts.append((cx + rx * math.cos(a), cy + ry * math.sin(a), i))
+    o = ['<svg viewBox="0 0 520 270" role="img" aria-label="Illustration: people dancing the hora in a circle, holding hands, under festive lights">',
+         '<defs><linearGradient id="hn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2650"/><stop offset="1" stop-color="#4a3a6a"/></linearGradient></defs>',
+         '<rect width="520" height="270" fill="url(#hn)"/>',
+         '<path d="M0 40 Q130 80 260 45 Q390 80 520 40" fill="none" stroke="#3b3027" stroke-width="1.5"/>']
+    for k in range(13):
+        x = 20 + k * 40; y = 40 + 22 * math.sin(k * math.pi / 6.5) ** 2
+        o.append(f'<circle cx="{x}" cy="{y + 6:.0f}" r="5" fill="{["#f2c14e", "#e8762b", "#9cc7f0", "#f4ecd9"][k % 4]}"/>')
+    o.append(f'<ellipse cx="{cx}" cy="{cy + 40}" rx="{rx + 40}" ry="{ry + 22}" fill="#2a2140"/>')
+    # draw back dancers first, then front ones, with hands joined to the next dancer
+    def dancer(x, y, i, scale):
+        s = scale; c = cloth[i % len(cloth)]
+        return (f'<g class="dancer{" b" if i % 2 else ""}">'
+                f'<path d="M{x - 11 * s:.1f} {y:.1f} L{x - 8 * s:.1f} {y - 40 * s:.1f} Q{x:.1f} {y - 45 * s:.1f} {x + 8 * s:.1f} {y - 40 * s:.1f} L{x + 11 * s:.1f} {y:.1f} Z" fill="{c}"/>'
+                f'<circle cx="{x:.1f}" cy="{y - 52 * s:.1f}" r="{9 * s:.1f}" fill="{skin[i % 4]}"/>'
+                f'<path d="M{x - 9 * s:.1f} {y - 55 * s:.1f} a{9 * s:.1f} {6 * s:.1f} 0 0 1 {18 * s:.1f} 0 Z" fill="#2b2520"/></g>')
+    order = sorted(pts, key=lambda p: p[1])
+    sc = lambda y: 1.0 + .4 * (y - (cy - ry)) / (2 * ry)
+    for x, y, i in order:
+        nx, ny, _ = pts[(i + 1) % n]
+        # joined hands, raised a little between neighbours
+        y1 = y + 40 - 34 * sc(y); y2 = ny + 40 - 34 * sc(ny)
+        o.append(f'<path d="M{x:.1f} {y1:.1f} Q{(x + nx) / 2:.1f} {min(y1, y2) - 14:.1f} {nx:.1f} {y2:.1f}" fill="none" stroke="#e8c39e" stroke-width="3" stroke-linecap="round"/>')
+        o.append(dancer(x, y + 40, i, sc(y)))
+    o.append('</svg>')
+    return "".join(o)
+
+
+HAVA_HTML = """
+<div id="hava" class="eggpop" role="dialog" aria-label="Hava Nagila surprise">
+  <div class="sbox">
+    <h3>Hava Nagila!</h3>
+    """ + _hora_scene() + """
+    <p class="lyrics">Let us rejoice and be glad!</p>
+    <div id="havawrap"></div>
+    <p class="spothint">If the song does not start by itself, press play.</p>
+    <div class="sbtns"><button class="sclose" onclick="havaClose()">Back to the museum</button></div>
+  </div>
+</div>
+"""
+
+HAVA_CSS = """
+#hava{position:fixed;inset:0;background:rgba(12,16,40,.9);display:none;z-index:60;padding:12px;overflow:auto}
+#hava.open{display:flex}
+#hava.playing .dancer{animation:hop .38s ease-in-out infinite alternate}
+#hava.playing .dancer.b{animation-delay:.19s}
+"""
+
+HAVA_JS = r"""
+var HAVA_TRACK='2paEmQxAjUlfp9Q48TtyaR';
+function havaOpen(){var b=document.getElementById('hava');b.classList.add('open','playing');spotOpen=true;spotStart(HAVA_TRACK,'havawrap');}
+function havaClose(){document.getElementById('hava').classList.remove('open','playing');spotStop('havawrap');}
 """
 
 
@@ -960,6 +1027,7 @@ h1,h2,h3{{font-weight:normal;margin:0}}
 .room.dark .back{{background:transparent;color:#f2c14e;border-color:#f2c14e;display:block}}
 {GAME_CSS}
 {SHAB_CSS}
+{HAVA_CSS}
 /* Curator */
 #curator ul{{padding-left:1.2em}}
 #curator li{{margin:4px 0}}
@@ -1002,6 +1070,7 @@ h1,h2,h3{{font-weight:normal;margin:0}}
 
 {GAME_HTML}
 {SHAB_HTML}
+{HAVA_HTML}
 <script>
 function imgFail(img){{
   var fig=img.closest('.photo'); var media=img.closest('.media')||img.closest('.hero-photo');
@@ -1033,6 +1102,7 @@ function lightCandle(){{
 }}
 {GAME_JS}
 {SHAB_JS}
+{HAVA_JS}
 </script>
 </body></html>"""
 
