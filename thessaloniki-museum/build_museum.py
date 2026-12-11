@@ -17,6 +17,7 @@ CURATOR_PARAGRAPH = (
     "a Lobby with doors, a room for every section, and pictures that actually connect to Thessaloniki. "
     "After that I had to ask it to change a few things. I asked it to fix the code, add my name as the "
     "curator, take out a drawing of Salonika that it made, and check my museum against the rubric. "
+    "I also had it add some hidden secrets for visitors to find, like songs, a dreidel, and a bonus game. "
     "The hardest part was getting it to work. When I first copied the code into a PDF, the lines got cut "
     "in half and the whole thing broke, so Claude had to put the code back together. Then when I put it "
     "into Google Sites, it only showed a beige screen or plain text, and the Enter button did nothing, "
@@ -1226,6 +1227,7 @@ h1,h2,h3{{font-weight:normal;margin:0}}
     <div class="exhibit"><h3>Approved Websites</h3><ul>{approved}</ul></div>
     <div class="exhibit"><h3>Image Credits</h3><p>Historical photos are from Wikimedia Commons. Click any photo to see its source page.</p><ul>{credits}</ul>
     <p>The drawings in this museum are illustrations made for the museum, not real photos.</p></div>
+    <div class="exhibit"><h3>Psst&hellip;</h3><p>This museum has hidden secrets. Visit every room, and try typing some Jewish words on your keyboard.</p></div>
   </div>
   <button class="back" onclick="go('lobby')">&larr; Back to Lobby</button> </section>
 
