@@ -95,6 +95,22 @@ h1,h2,h3{font-weight:normal;margin:0}
 .room.dark .exhibit h3{color:#f2c14e}
 .room.dark .src,.room.dark .src a{color:#c9c2b0}
 .room.dark .back{background:transparent;color:#f2c14e;border-color:#f2c14e;display:block}
+
+.bonus{margin-top:10px;font:inherit;font-size:.95rem;padding:8px 18px;border-radius:20px;border:2px solid #f2c14e;background:#f2c14e;color:#3b2a10;cursor:pointer}
+.bonus[hidden]{display:none}
+#game{position:fixed;inset:0;background:rgba(10,20,35,.88);display:none;z-index:50;padding:12px;overflow:auto}
+#game.open{display:flex}
+.gbox{margin:auto;background:#f4efe3;border-radius:14px;padding:14px;max-width:520px;width:100%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.gbox h3{color:#1d4e89;font-size:1.4rem}
+.gbox p{margin:4px 0 8px;font-size:.92rem}
+#gc{width:100%;height:auto;display:block;background:#1d4e89;border-radius:8px;touch-action:none}
+.ghud{display:flex;justify-content:space-between;font-family:Arial,sans-serif;font-size:.9rem;margin:6px 2px}
+.gpad{display:grid;grid-template-columns:repeat(3,52px);gap:6px;justify-content:center;margin:8px 0}
+.gpad button,.gbtns button{font:inherit;min-height:44px;border-radius:10px;border:none;background:#1d4e89;color:#fff;cursor:pointer;font-size:1.1rem}
+.gbtns{display:flex;gap:8px;justify-content:center}
+.gbtns button{padding:0 16px;font-size:.95rem}
+.gbtns .gclose{background:#7a4b2a}
+
 /* Curator */
 #curator ul{padding-left:1.2em}
 #curator li{margin:4px 0}
@@ -123,7 +139,8 @@ h1,h2,h3{font-weight:normal;margin:0}
 <path d="M14 110 V42 a26 26 0 0 1 52 0 V110 Z" fill="none" stroke="#f2c14e" stroke-width="2"/><circle cx="60" cy="72" r="3.5" fill="#f2c14e"/></svg><span class="dnum">Room 5</span><span class="dtitle">Honoring Their Memory</span><span class="seen">&#10003; visited</span></button><button class="door" data-room="curator" onclick="go('curator')"><svg viewBox="0 0 80 110" class="door-svg"><path d="M5 110 V40 a35 35 0 0 1 70 0 V110 Z" fill="#6b2d5c"/>
 <path d="M14 110 V42 a26 26 0 0 1 52 0 V110 Z" fill="none" stroke="#f2c14e" stroke-width="2"/><circle cx="60" cy="72" r="3.5" fill="#f2c14e"/></svg><span class="dnum">Curator Room</span><span class="dtitle">About This Museum</span><span class="seen">&#10003; visited</span></button></div>
   <div class="passport"><h3>Visitor's Passport</h3><p style="margin:.2em 0">Collect a stamp in every room.</p>
-    <div class="stamps"><span class="stamp" data-stamp="room1">1</span><span class="stamp" data-stamp="room2">2</span><span class="stamp" data-stamp="room3">3</span><span class="stamp" data-stamp="room4">4</span><span class="stamp" data-stamp="room5">5</span><span class="stamp" data-stamp="curator">C</span></div><p id="passText" style="margin:0;font-size:.9rem">0 of 6 rooms visited</p></div>
+    <div class="stamps"><span class="stamp" data-stamp="room1">1</span><span class="stamp" data-stamp="room2">2</span><span class="stamp" data-stamp="room3">3</span><span class="stamp" data-stamp="room4">4</span><span class="stamp" data-stamp="room5">5</span><span class="stamp" data-stamp="curator">C</span></div><p id="passText" style="margin:0;font-size:.9rem">0 of 6 rooms visited</p>
+    <button id="bonus" class="bonus" hidden onclick="gameOpen()">You found a secret! Play the bonus game</button></div>
   <div class="timeline-wrap"><h3>Timeline</h3><div class="timeline"><div class="tl-item"><span class="tl-dot"></span><p class="tl-year">1492</p><p class="tl-text">Jews are expelled from Spain and settle in the Ottoman Empire, keeping their Judeo-Spanish language.</p><button class="link" onclick="go('room2')">Visit Room 2 &rarr;</button></div><div class="tl-item"><span class="tl-dot"></span><p class="tl-year">1520</p><p class="tl-text">The Talmud Torah Hagadol school is founded in Thessaloniki.</p><button class="link" onclick="go('room1')">Visit Room 1 &rarr;</button></div><div class="tl-item"><span class="tl-dot"></span><p class="tl-year">1933</p><p class="tl-text">Rabbi Zvi Koretz is appointed Chief Rabbi of Salonika.</p><button class="link" onclick="go('room1')">Visit Room 1 &rarr;</button></div><div class="tl-item"><span class="tl-dot"></span><p class="tl-year">1935</p><p class="tl-text">The Jewish population of Thessaloniki is 60,000.</p><button class="link" onclick="go('room1')">Visit Room 1 &rarr;</button></div><div class="tl-item"><span class="tl-dot"></span><p class="tl-year">April 1941</p><p class="tl-text">Nazi Germany invades and occupies the city.</p><button class="link" onclick="go('room4')">Visit Room 4 &rarr;</button></div><div class="tl-item"><span class="tl-dot"></span><p class="tl-year">July 11, 1942</p><p class="tl-text">Black Sabbath: 9000 Jewish men are ordered to Liberty Square.</p><button class="link" onclick="go('room4')">Visit Room 4 &rarr;</button></div><div class="tl-item"><span class="tl-dot"></span><p class="tl-year">1943</p><p class="tl-text">Almost the entire community is deported to Nazi camps.</p><button class="link" onclick="go('room4')">Visit Room 4 &rarr;</button></div><div class="tl-item"><span class="tl-dot"></span><p class="tl-year">Today</p><p class="tl-text">Greece&#x27;s Holocaust museum is being built in Thessaloniki.</p><button class="link" onclick="go('room5')">Visit Room 5 &rarr;</button></div> </div></div>
   <p class="exit"><button class="link" onclick="go('outside')">&larr; Back Outside</button></p>
 </section>
@@ -200,6 +217,19 @@ h1,h2,h3{font-weight:normal;margin:0}
   </div>
   <button class="back" onclick="go('lobby')">&larr; Back to Lobby</button> </section>
 
+
+<div id="game" role="dialog" aria-label="Bonus game: Harbor Run">
+  <div class="gbox">
+    <h3>Bonus: Harbor Run</h3>
+    <p>Sail your little caique around the port of Salonika and collect every gold coin before the seagulls catch you. Use the arrow keys or the buttons.</p>
+    <div class="ghud"><span id="gscore">Coins: 0</span><span id="gmsg"></span><span id="glives">Boats: 3</span></div>
+    <canvas id="gc" width="450" height="330" tabindex="0"></canvas>
+    <div class="gpad"><span></span><button data-d="0,-1" aria-label="Up">&uarr;</button><span></span>
+      <button data-d="-1,0" aria-label="Left">&larr;</button><button data-d="0,1" aria-label="Down">&darr;</button><button data-d="1,0" aria-label="Right">&rarr;</button></div>
+    <div class="gbtns"><button onclick="gameStart()">New game</button><button class="gclose" onclick="gameClose()">Back to the museum</button></div>
+  </div>
+</div>
+
 <script>
 function imgFail(img){
   var fig=img.closest('.photo'); var media=img.closest('.media')||img.closest('.hero-photo');
@@ -219,6 +249,7 @@ function updatePassport(){
   document.querySelectorAll('.stamp').forEach(function(s) {if(visited[s.dataset.stamp]){s.classList.add('on');n++;}});
   document.querySelectorAll('.door').forEach(function(d) {if(visited[d.dataset.room])d.classList.add('visited');});
   document.getElementById('passText').textContent = n===6 ? 'Passport complete! Thank you for visiting.' : n+' of 6 rooms visited';
+  if(n===6)allVisited();
 }
 var lit=0;
 function lightCandle(){
@@ -228,5 +259,107 @@ function lightCandle(){
   document.getElementById('candles').appendChild(c);
   document.getElementById('candleCount').textContent = lit===1 ? '1 candle lit' : lit+' candles lit';
 }
+
+var chimed=false;
+function chime(){
+  try{var A=window.AudioContext||window.webkitAudioContext,a=new A(),t=a.currentTime;
+  [523.25,659.25,783.99,1046.5].forEach(function(f,i){var o=a.createOscillator(),g=a.createGain(),s=t+i*.16;
+    o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.25,s+.02);
+    g.gain.exponentialRampToValueAtTime(.001,s+.7);o.connect(g);g.connect(a.destination);o.start(s);o.stop(s+.75);});}catch(e){}
+}
+function allVisited(){
+  if(chimed)return; chimed=true; chime();
+  document.getElementById('bonus').hidden=false;
+}
+var MAZE=["###############",
+          "#.............#",
+          "#.##.#####.##.#",
+          "#.#.........#.#",
+          "#.#.##.#.##.#.#",
+          "#......G......#",
+          "#.##.#.#.#.##.#",
+          "#....#...#....#",
+          "#.##.#####.##.#",
+          "#......P......#",
+          "###############"];
+var G={},CELL=30;
+function gameOpen(){document.getElementById('game').classList.add('open');gameStart();document.getElementById('gc').focus();}
+function gameClose(){document.getElementById('game').classList.remove('open');clearInterval(G.timer);G.on=false;}
+function gameStart(){
+  clearInterval(G.timer);
+  G.dots={};G.left=0;G.score=0;G.lives=3;G.tick=0;G.on=true;
+  MAZE.forEach(function(r,y){for(var x=0;x<r.length;x++){var c=r[x];
+    if(c!=='#'){if(c==='.'){G.dots[x+','+y]=1;G.left++;}}
+    if(c==='P')G.start={x:x,y:y};if(c==='G')G.gstart={x:x,y:y};}});
+  resetPositions();msg('');
+  G.timer=setInterval(step,140);draw();
+}
+function resetPositions(){
+  G.p={x:G.start.x,y:G.start.y,dx:0,dy:0,nx:0,ny:0};
+  G.gulls=[{x:G.gstart.x,y:G.gstart.y,dx:-1,dy:0},{x:G.gstart.x,y:G.gstart.y,dx:1,dy:0},{x:G.gstart.x,y:G.gstart.y-2,dx:0,dy:1}];
+}
+function isOpen(x,y){return MAZE[y]&&MAZE[y][x]&&MAZE[y][x]!=='#';}
+function msg(t){document.getElementById('gmsg').textContent=t;}
+function steer(dx,dy){G.p.nx=dx;G.p.ny=dy;}
+function step(){
+  if(!G.on)return; G.tick++;
+  var p=G.p;
+  if(isOpen(p.x+p.nx,p.y+p.ny)&&(p.nx||p.ny)){p.dx=p.nx;p.dy=p.ny;}
+  if(isOpen(p.x+p.dx,p.y+p.dy)){p.x+=p.dx;p.y+=p.dy;}
+  var k=p.x+','+p.y; if(G.dots[k]){delete G.dots[k];G.left--;G.score++;}
+  if(G.tick%2===0)G.gulls.forEach(moveGull);
+  if(hit())return;
+  if(G.left===0){G.on=false;clearInterval(G.timer);msg('You collected every coin!');chime();}
+  draw();
+}
+function moveGull(g){
+  var opts=[[1,0],[-1,0],[0,1],[0,-1]].filter(function(d){return isOpen(g.x+d[0],g.y+d[1])&&!(d[0]===-g.dx&&d[1]===-g.dy);});
+  if(!opts.length)opts=[[-g.dx,-g.dy]];
+  var d;
+  if(Math.random()<.65){opts.sort(function(a,b){return dist(g.x+a[0],g.y+a[1])-dist(g.x+b[0],g.y+b[1]);});d=opts[0];}
+  else d=opts[Math.floor(Math.random()*opts.length)];
+  g.dx=d[0];g.dy=d[1];g.x+=d[0];g.y+=d[1];
+}
+function dist(x,y){return Math.abs(x-G.p.x)+Math.abs(y-G.p.y);}
+function hit(){
+  for(var i=0;i<G.gulls.length;i++){var g=G.gulls[i];
+    if(g.x===G.p.x&&g.y===G.p.y){
+      G.lives--;document.getElementById('glives').textContent='Boats: '+G.lives;
+      if(G.lives<=0){G.on=false;clearInterval(G.timer);msg('The seagulls got you!');draw();return true;}
+      msg('Caught! Try again');resetPositions();draw();return true;}}
+  return false;
+}
+function draw(){
+  var c=document.getElementById('gc'),x=c.getContext('2d');
+  x.fillStyle='#2b5f93';x.fillRect(0,0,c.width,c.height);
+  MAZE.forEach(function(r,y){for(var i=0;i<r.length;i++){
+    if(r[i]==='#'){x.fillStyle='#e6d3b0';x.fillRect(i*CELL,y*CELL,CELL,CELL);x.fillStyle='#9b5f3e';x.fillRect(i*CELL,y*CELL,CELL,5);}
+    else if(G.dots[i+','+y]){x.fillStyle='#f2c14e';x.beginPath();x.arc(i*CELL+15,y*CELL+15,4,0,7);x.fill();}}});
+  // caique
+  var px=G.p.x*CELL,py=G.p.y*CELL;
+  x.fillStyle='#7a4b2a';x.beginPath();x.moveTo(px+3,py+19);x.lineTo(px+27,py+19);x.lineTo(px+22,py+26);x.lineTo(px+8,py+26);x.fill();
+  x.fillStyle='#fbf5e6';x.beginPath();x.moveTo(px+15,py+3);x.lineTo(px+25,py+18);x.lineTo(px+15,py+18);x.fill();
+  x.fillStyle='#3b3027';x.fillRect(px+14,py+3,2,16);
+  // seagulls
+  G.gulls.forEach(function(g){var gx=g.x*CELL+15,gy=g.y*CELL+15;
+    x.strokeStyle='#ffffff';x.lineWidth=3;x.beginPath();x.moveTo(gx-11,gy-2);x.quadraticCurveTo(gx-5,gy-9,gx,gy);x.quadraticCurveTo(gx+5,gy-9,gx+11,gy-2);x.stroke();
+    x.fillStyle='#f2a33a';x.fillRect(gx-1,gy,3,3);});
+  document.getElementById('gscore').textContent='Coins: '+G.score;
+  document.getElementById('glives').textContent='Boats: '+G.lives;
+}
+document.addEventListener('keydown',function(e){
+  if(!G.on)return;var m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]}[e.key];
+  if(m){steer(m[0],m[1]);e.preventDefault();}
+});
+document.querySelectorAll('.gpad button').forEach(function(b){
+  b.addEventListener('pointerdown',function(e){var d=b.dataset.d.split(',');steer(+d[0],+d[1]);e.preventDefault();});
+});
+(function(){var c=document.getElementById('gc'),sx=0,sy=0;
+  c.addEventListener('pointerdown',function(e){sx=e.clientX;sy=e.clientY;});
+  c.addEventListener('pointerup',function(e){var dx=e.clientX-sx,dy=e.clientY-sy;
+    if(Math.max(Math.abs(dx),Math.abs(dy))<20)return;
+    if(Math.abs(dx)>Math.abs(dy))steer(dx>0?1:-1,0);else steer(0,dy>0?1:-1);});
+})();
+
 </script>
 </body></html>
